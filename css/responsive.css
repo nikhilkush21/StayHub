@@ -1,0 +1,52 @@
+/* ==========================================================
+   responsive.css — breakpoints for tablets and phones
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .search-card { grid-template-columns: repeat(2, 1fr); }
+  .search-card .btn { grid-column: 1 / -1; }
+  .rooms-layout { grid-template-columns: 1fr; }
+  .filters { position: static; grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; gap: 0;
+    background: var(--ivory); border-bottom: 1px solid var(--line);
+    max-height: 0; overflow: hidden; transition: max-height .4s ease;
+  }
+  .nav-links.open { max-height: 420px; }
+  .nav-links li a { display: block; padding: 14px 5%; }
+  .nav-links a::after { display: none; }
+  .user-chip { display: none; }
+  .details-grid, .two-col, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .sticky-box { position: static; }
+  .spec-list { grid-template-columns: repeat(2, 1fr); }
+  .about-visual { height: 260px; }
+}
+
+@media (max-width: 640px) {
+  section { padding: 52px 0; }
+  .search-card { grid-template-columns: 1fr; margin-top: -50px; padding: 20px; }
+  .hero { min-height: 80vh; }
+  .navbar .btn-sm { padding: 6px 10px; font-size: .75rem; }
+  .nav-auth .btn-sm { display: none; }
+  .nav-auth::after { content: none; }
+  .filters { grid-template-columns: 1fr; }
+  .form-grid, .detail-grid, .pay-options, .about-stats, .facility-list { grid-template-columns: 1fr; }
+  .form-card { padding: 22px; }
+  .gallery-main { height: 260px; }
+  .gallery-thumbs button { width: 90px; height: 60px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .toast-container { left: 12px; right: 12px; max-width: none; }
+  .room-actions { grid-template-columns: 1fr; }
+  .modal { padding: 22px; }
+}
+
+/* StayHub: extra breakpoints */
+@media (max-width: 640px) {
+  .filters { grid-template-columns: 1fr; }
+  .facility-list, .spec-list { grid-template-columns: 1fr; }
+}

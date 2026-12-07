@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Booking | StayHub</title>
+  <meta name="description" content="Review your stay and enter guest details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="booking">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<section class="page-hero" style="padding:44px 0 36px"><div class="container"><h1>Confirm your booking</h1><p>Review dates and guest details. Your room is held while you pay.</p></div></section>
+<div class="container">
+  <p class="alert alert-error hidden" id="b-missing" style="margin-top:36px">We could not find that room. <a href="hotels.html"><strong>Browse hotels</strong></a></p>
+  <div class="two-col" id="b-layout">
+    <form class="form-card" id="b-form" novalidate>
+      <div class="section-block">
+        <h3>Stay details</h3>
+        <div class="form-grid">
+          <div class="field"><label for="b-checkin">Check-in</label><input type="date" id="b-checkin" required></div>
+          <div class="field"><label for="b-checkout">Check-out</label><input type="date" id="b-checkout" required></div>
+          <div class="field full"><label for="b-guests">Guests</label><select id="b-guests"></select><span class="error" id="guest-note"></span></div>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>Guest details</h3>
+        <div class="form-grid">
+          <div class="field"><label for="b-name">Full name</label><input type="text" id="b-name" autocomplete="name" required></div>
+          <div class="field"><label for="b-phone">Phone</label><input type="tel" id="b-phone" inputmode="numeric" maxlength="10" required></div>
+          <div class="field full"><label for="b-email">Email</label><input type="email" id="b-email" autocomplete="email" required></div>
+          <div class="field full"><label for="b-requests">Special requests (optional)</label><textarea id="b-requests" placeholder="Late check-in, extra pillows…"></textarea></div>
+        </div>
+      </div>
+      <p class="alert alert-error hidden" id="b-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Continue to payment</button>
+    </form>
+
+    <aside class="summary-card sticky-box">
+      <img id="sum-image" src="" alt="Selected room">
+      <div class="summary-body">
+        <h3 id="sum-hotel" style="font-size:1.4rem"></h3>
+        <p class="muted small" id="sum-place" style="margin-bottom:4px"></p>
+        <p class="small" id="sum-room" style="margin-bottom:14px"></p>
+        <div class="row"><span>Price per night</span><span id="sum-rate"></span></div>
+        <div class="row"><span>Nights</span><span id="sum-nights">—</span></div>
+        <div class="row"><span>Subtotal</span><span id="sum-subtotal"></span></div>
+        <div class="row"><span>Taxes</span><span id="sum-tax"></span></div>
+        <div class="row total"><span>Total</span><span id="sum-total"></span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

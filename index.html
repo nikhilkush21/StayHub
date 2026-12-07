@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Hotels | StayHub</title>
+  <meta name="description" content="Search thousands of hotels, homestays and resorts across the country.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="index">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<section class="hero" style="min-height:70vh">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Hotels · Homestays · Resorts</span>
+      <h1>Find your next <em>comfortable stay</em></h1>
+      <p>Compare rooms, see live availability and book in minutes, in cities across the country.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <form class="hero-search" id="search-form" novalidate>
+    <div class="field">
+      <label for="s-city">City</label>
+      <div style="display:flex;gap:6px;align-items:center">
+        <select id="s-city" required style="flex:1"></select>
+        <button type="button" id="btn-locate" class="btn btn-outline btn-sm" title="Use my location" aria-label="Detect my city"><i class="fa-solid fa-location-crosshairs"></i></button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="s-checkin">Check-in</label>
+      <input type="date" id="s-checkin" required>
+    </div>
+    <div class="field">
+      <label for="s-checkout">Check-out</label>
+      <input type="date" id="s-checkout" required>
+    </div>
+    <div class="field">
+      <label for="s-guests">Guests</label>
+      <select id="s-guests">
+        <option value="1">1 guest</option>
+        <option value="2" selected>2 guests</option>
+        <option value="3">3 guests</option>
+        <option value="4">4 guests</option>
+        <option value="5">5 guests</option>
+        <option value="6">6 guests</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    <p class="alert alert-error hidden" id="search-error" style="grid-column:1/-1;margin:0" role="alert"></p>
+  </form>
+  <div class="city-chips" id="city-chips"></div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Top rated</span>
+      <h2>Popular stays this season</h2>
+      <p>Highly rated hotels and homestays that guests keep coming back to.</p>
+    </div>
+    <div class="room-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:36px"><a href="hotels.html" class="btn btn-outline">Browse all hotels</a></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="container">
+    <div class="trust-row">
+      <div class="reveal"><i class="fa-solid fa-shield-halved"></i><strong>Verified properties</strong><p class="muted small" style="margin:4px 0 0">Every listing is reviewed before it goes live.</p></div>
+      <div class="reveal"><i class="fa-solid fa-tags"></i><strong>Transparent pricing</strong><p class="muted small" style="margin:4px 0 0">Tax shown upfront, with no hidden charges.</p></div>
+      <div class="reveal"><i class="fa-solid fa-calendar-xmark"></i><strong>Easy cancellation</strong><p class="muted small" style="margin:4px 0 0">Cancel before check-in and get paid bookings refunded.</p></div>
+      <div class="reveal"><i class="fa-solid fa-headset"></i><strong>Support</strong><p class="muted small" style="margin:4px 0 0">Our team is there when you need help.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="partner-cta reveal">
+      <div>
+        <h2 style="color:#fff;margin:0 0 6px">Own a hotel or homestay?</h2>
+        <p>List your property, manage rooms and prices, and reach travellers across the country.</p>
+      </div>
+      <a href="partner.html" class="btn btn-primary">List your property</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

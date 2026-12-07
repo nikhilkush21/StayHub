@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details | StayHub</title>
+  <meta name="description" content="View rooms, amenities and live prices for this property.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="hotel">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<div class="container" style="padding-top:28px">
+  <div class="crumbs muted small" style="margin-bottom:14px"><a href="index.html">Home</a> / <span id="crumb-city"></span> / <span id="crumb-hotel">Hotel</span></div>
+  <div id="hotel-content">
+    <div class="hotel-hero"><img id="h-cover" src="" alt=""></div>
+    <div class="hotel-title">
+      <div>
+        <span class="badge badge-info" id="h-type"></span>
+        <h1 id="h-name"></h1>
+        <p class="muted" id="h-address" style="margin:0"></p>
+      </div>
+      <div class="rating-box">
+        <strong id="h-rating"></strong>
+        <span class="muted small" id="h-reviews"></span>
+      </div>
+    </div>
+
+    <div class="two-pane">
+      <div>
+        <div class="info-card">
+          <h2>About this property</h2>
+          <p id="h-desc"></p>
+          <h3 style="margin-top:20px;font-size:1.1rem">Amenities</h3>
+          <ul class="amenity-grid" id="h-amenities"></ul>
+        </div>
+        <div class="info-card" style="padding-bottom:12px">
+          <h2 id="room-count">Rooms</h2>
+          <div id="room-list"></div>
+        </div>
+      </div>
+
+      <aside class="date-card">
+        <h3 style="font-size:1.2rem;margin:0">Check availability</h3>
+        <div class="field"><label for="d-checkin">Check-in</label><input type="date" id="d-checkin"></div>
+        <div class="field"><label for="d-checkout">Check-out</label><input type="date" id="d-checkout"></div>
+        <div class="field"><label for="d-guests">Guests</label><select id="d-guests"></select></div>
+        <p class="form-note" id="d-note"></p>
+        <p class="form-note" style="margin:0">Prices include tax. Cancel for free before check-in.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

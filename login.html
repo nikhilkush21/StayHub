@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | StayHub</title>
+  <meta name="description" content="Log in to StayHub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<section class="page-hero" style="padding:44px 0 36px"><div class="container"><h1>Welcome back</h1><p>Log in to manage bookings or your property.</p></div></section>
+<div class="container" style="max-width:520px;padding:44px 0">
+  <form class="form-card" id="login-form" novalidate>
+    <h2 style="font-size:1.6rem">Log in</h2>
+    <div class="form-grid">
+      <div class="field full"><label for="email">Email</label><input type="email" id="email" autocomplete="email" required><span class="error" id="err-email"></span></div>
+      <div class="field full"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required><span class="error" id="err-password"></span></div>
+      <div class="full"><button type="submit" class="btn btn-primary btn-block">Log in</button></div>
+    </div>
+    <p style="text-align:center;margin:20px 0 0">New to StayHub? <a href="register.html" style="color:var(--gold-d);font-weight:600">Create an account</a></p>
+  </form>
+  <div class="alert alert-info" style="margin-top:22px">
+    <strong>Demo accounts</strong><br>
+    Traveller: guest@example.com / Guest@123<br>
+    Hotel partner: partner@example.com / Partner@123<br>
+    Admin: admin@example.com / Admin@123
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

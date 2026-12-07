@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | StayHub</title>
+  <meta name="description" content="Choose a payment method to confirm your booking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="payment">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<section class="page-hero" style="padding:44px 0 36px"><div class="container"><h1>Secure payment</h1><p>This is a simulation. No money is charged and no card details are collected.</p></div></section>
+<div class="container">
+  <div class="alert alert-error hidden" id="pay-not-found" style="margin-top:36px">We could not find that booking under your account. <a href="my-bookings.html"><strong>View my bookings</strong></a></div>
+
+  <div class="two-col" id="pay-form-wrap">
+    <div>
+      <div class="alert alert-warning hidden" id="pay-cancelled">This booking was cancelled and cannot be paid.</div>
+      <form class="form-card" id="pay-form" novalidate>
+        <div class="section-block">
+          <h3>Payment method</h3>
+          <div class="pay-options">
+            <label class="pay-option"><input type="radio" name="method" value="upi" checked><span><i class="fa-solid fa-mobile-screen-button"></i>UPI</span></label>
+            <label class="pay-option"><input type="radio" name="method" value="credit"><span><i class="fa-regular fa-credit-card"></i>Credit card</span></label>
+            <label class="pay-option"><input type="radio" name="method" value="debit"><span><i class="fa-solid fa-building-columns"></i>Debit card</span></label>
+            <label class="pay-option"><input type="radio" name="method" value="cash"><span><i class="fa-solid fa-hotel"></i>Pay at hotel</span></label>
+          </div>
+        </div>
+        <div class="method-panel" id="panel-upi">
+          <div class="field"><label for="upi-id">UPI ID</label><input type="text" id="upi-id" placeholder="yourname@bank" autocomplete="off"></div>
+          <p class="sim-badge" style="margin:10px 0 0">Simulation. The UPI ID is checked for format only.</p>
+        </div>
+        <div class="method-panel hidden" id="panel-card">
+          <div class="field"><label for="sim-outcome">Simulated outcome</label>
+            <select id="sim-outcome"><option value="approve">Approve payment</option><option value="decline">Decline payment (test)</option></select></div>
+          <p class="sim-badge" style="margin:10px 0 0">No card number, expiry or CVV is requested or stored.</p>
+        </div>
+        <div class="method-panel hidden" id="panel-cash"><p style="margin:0">Your booking is confirmed now. Pay the full amount at the property during check-in.</p></div>
+        <p class="alert alert-error hidden" id="pay-error" role="alert" style="margin-top:18px"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="pay-btn" style="margin-top:22px">Pay <span id="pay-btn-amount"></span></button>
+      </form>
+    </div>
+    <aside class="summary-card sticky-box">
+      <img id="pay-summary-image" src="" alt="Room">
+      <div class="summary-body">
+        <h3 id="pay-hotel" style="font-size:1.35rem"></h3>
+        <p class="small" id="pay-room" style="margin-bottom:12px"></p>
+        <div class="row"><span>Reference</span><span id="pay-ref"></span></div>
+        <div class="row"><span>Stay</span><span id="pay-dates"></span></div>
+        <div class="row total"><span>Amount due</span><span id="pay-amount"></span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hidden" id="pay-confirmation">
+    <div class="form-card confirm-box" style="max-width:720px;margin:44px auto">
+      <div class="check"><i class="fa-solid fa-check"></i></div>
+      <h2>Booking confirmed</h2>
+      <p class="muted">Your stay is booked. Keep this ID for reference.</p>
+      <div class="booking-id" id="conf-id"></div>
+      <div class="detail-grid">
+        <div><small>Hotel</small><span id="conf-hotel"></span></div>
+        <div><small>Room</small><span id="conf-room"></span></div>
+        <div><small>Guest</small><span id="conf-guest"></span></div>
+        <div><small>Stay</small><span id="conf-dates"></span></div>
+        <div><small>Total</small><span id="conf-total"></span></div>
+        <div><small>Method</small><span id="conf-method"></span></div>
+        <div style="grid-column:1/-1"><small>Status</small><span id="conf-status"></span></div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+        <a class="btn btn-primary" href="my-bookings.html">My bookings</a>
+        <button class="btn btn-outline" type="button" onclick="window.print()">Print</button>
+        <a class="btn btn-outline" href="hotels.html">Find another stay</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

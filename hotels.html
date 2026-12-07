@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels | StayHub</title>
+  <meta name="description" content="Browse hotels by city, dates and budget with live room availability.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="hotels">
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-page="index">Home</a></li>
+      <li><a href="hotels.html" data-page="hotels">Find Hotels</a></li>
+      <li><a href="my-bookings.html" data-page="my-bookings">My Bookings</a></li>
+      <li><a href="partner.html" data-page="partner">List Your Property</a></li>
+    </ul>
+    <div class="nav-auth" id="auth-links"></div>
+  </nav>
+</header>
+<main>
+<section class="page-hero" style="padding:44px 0 80px">
+  <div class="container"><div class="crumbs"><a href="index.html">Home</a> / Hotels</div><h1 id="results-title">Hotels</h1><p>Refine your search with filters, sort results and compare live availability.</p></div>
+</section>
+
+<div class="container">
+  <div class="search-bar" role="search">
+    <div class="field"><label for="f-city">City</label><select id="f-city"></select></div>
+    <div class="field"><label for="f-checkin">Check-in</label><input type="date" id="f-checkin"></div>
+    <div class="field"><label for="f-checkout">Check-out</label><input type="date" id="f-checkout"></div>
+    <div class="field"><label for="f-guests">Guests</label>
+      <select id="f-guests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+    </div>
+  </div>
+
+  <div class="rooms-layout">
+    <aside class="filters" aria-label="Filters">
+      <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+      <div class="field">
+        <label for="f-q">Search by name or area</label>
+        <input type="search" id="f-q" placeholder="e.g. Colaba, Resort…">
+      </div>
+      <div class="field">
+        <div class="range-row"><label for="f-price">Max price per night</label><span id="price-value"></span></div>
+        <input type="range" id="f-price" min="0" value="10000">
+      </div>
+      <div class="field">
+        <label for="f-rating">Minimum rating</label>
+        <select id="f-rating">
+          <option value="0">Any rating</option><option value="3.5">3.5+</option><option value="4">4.0+</option><option value="4.5">4.5+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-type">Property type</label>
+        <select id="f-type">
+          <option value="all">All types</option><option value="Hotel">Hotel</option><option value="Resort">Resort</option>
+          <option value="Homestay">Homestay</option><option value="Guest house">Guest house</option><option value="Hostel">Hostel</option>
+        </select>
+      </div>
+      <div class="filter-section">
+        <h4>Amenities</h4>
+        <div class="filter-list" id="f-amenities"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="f-only-avail"> Only show hotels with rooms for my dates</label>
+      <div class="field">
+        <label for="f-sort">Sort by</label>
+        <select id="f-sort">
+          <option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+        </select>
+      </div>
+      <button class="btn btn-outline btn-sm" id="f-reset" type="button">Reset filters</button>
+    </aside>
+
+    <div>
+      <div class="results-head">
+        <div>
+          <span class="muted" id="results-count">Loading…</span>
+          <div class="small muted" id="results-note"></div>
+        </div>
+      </div>
+      <div class="room-grid" id="hotels-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+      <p data-cfg="tagline">Comfortable stays at great prices, across the country.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Find hotels</a></li>
+        <li><a href="my-bookings.html">My bookings</a></li>
+        <li><a href="partner.html">List your property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-cfg="address">1 Market Street, Your City</span></li>
+        <li><i class="fa-solid fa-phone"></i> <span data-cfg="phone">+00 000 000 0000</span></li>
+        <li><i class="fa-solid fa-envelope"></i> <span data-cfg="email">support@example.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> <span data-cfg="name">StayHub</span>. All rights reserved.</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | StayHub</title>
+  <meta name="description" content="Approve properties, manage bookings and review platform reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body" data-page="admin">
+<div class="admin-layout">
+  <aside class="admin-sidebar" aria-label="Admin navigation">
+    <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <button class="side-btn active" data-section="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+    <button class="side-btn" data-section="hotels"><i class="fa-solid fa-hotel"></i> Properties</button>
+    <button class="side-btn" data-section="bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</button>
+    <button class="side-btn" data-section="users"><i class="fa-solid fa-users"></i> Users</button>
+    <button class="side-btn" data-section="reports"><i class="fa-solid fa-chart-column"></i> Reports</button>
+    <button class="side-btn" id="admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+    <div class="side-foot">Demo role check only. Not secure for production.</div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div><h1>Admin dashboard</h1><p class="muted" style="margin:0">Signed in as <strong id="admin-name"></strong></p></div>
+    </div>
+
+    <section class="admin-section active" id="sec-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card"><i class="fa-solid fa-hotel"></i><div class="label">Properties</div><div class="value" id="as-hotels">0</div></div>
+        <div class="stat-card"><i class="fa-solid fa-hourglass-half"></i><div class="label">Pending approval</div><div class="value" id="as-pending">0</div></div>
+        <div class="stat-card"><i class="fa-solid fa-calendar-check"></i><div class="label">Bookings</div><div class="value" id="as-bookings">0</div></div>
+        <div class="stat-card"><i class="fa-solid fa-indian-rupee-sign"></i><div class="label">Revenue (paid)</div><div class="value" id="as-revenue">₹0</div></div>
+        <div class="stat-card"><i class="fa-solid fa-user"></i><div class="label">Travellers</div><div class="value" id="as-customers">0</div></div>
+        <div class="stat-card"><i class="fa-solid fa-briefcase"></i><div class="label">Partners</div><div class="value" id="as-partners">0</div></div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="sec-hotels">
+      <div class="card-panel">
+        <h2>Properties</h2>
+        <div class="table-wrap" style="box-shadow:none">
+          <table class="data">
+            <thead><tr><th>Property</th><th>Partner</th><th>Rooms</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="a-hotels-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="sec-bookings">
+      <div class="card-panel">
+        <h2>All bookings</h2>
+        <div class="toolbar" style="margin-bottom:16px">
+          <input type="search" id="a-bk-search" placeholder="Search by ID, hotel or guest…" aria-label="Search bookings">
+          <select id="a-bk-status" aria-label="Filter by status">
+            <option value="all">All statuses</option><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table class="data">
+            <thead><tr><th>Booking ID</th><th>Hotel</th><th>Guest</th><th>Stay</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="a-bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="sec-users">
+      <div class="card-panel">
+        <h2>Users</h2>
+        <div class="table-wrap" style="box-shadow:none">
+          <table class="data">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Bookings</th><th>Joined</th></tr></thead>
+            <tbody id="a-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="sec-reports">
+      <div class="report-grid">
+        <div class="card-panel"><h2>Paid revenue by city</h2><div id="ar-revenue-city"></div></div>
+        <div class="card-panel"><h2>Booking status</h2><div id="ar-status"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hotels.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

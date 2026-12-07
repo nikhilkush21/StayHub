@@ -120,7 +120,7 @@ const Utils = (() => {
         <button class="btn btn-primary btn-sm" id="logout-btn">Logout</button>`;
       el('logout-btn').addEventListener('click', () => {
         Auth.logout();
-        toast('You have been logged out.');
+        Utils.toast('You have been logged out.');
         setTimeout(() => { location.href = 'index.html'; }, 600);
       });
     } else {

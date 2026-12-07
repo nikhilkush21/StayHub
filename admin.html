@@ -17,18 +17,27 @@
 <div class="admin-layout">
   <aside class="admin-sidebar" aria-label="Admin navigation">
     <a href="index.html" class="logo"><i class="fa-solid fa-hotel"></i> <span data-cfg="name">StayHub</span></a>
+    <div class="side-nav-label">Overview</div>
     <button class="side-btn active" data-section="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+    <button class="side-btn" data-section="reports"><i class="fa-solid fa-chart-column"></i> Reports</button>
+    <div class="side-nav-label">Manage</div>
     <button class="side-btn" data-section="hotels"><i class="fa-solid fa-hotel"></i> Properties</button>
     <button class="side-btn" data-section="bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</button>
     <button class="side-btn" data-section="users"><i class="fa-solid fa-users"></i> Users</button>
-    <button class="side-btn" data-section="reports"><i class="fa-solid fa-chart-column"></i> Reports</button>
     <button class="side-btn" id="admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
     <div class="side-foot">Demo role check only. Not secure for production.</div>
   </aside>
 
   <main class="admin-main">
     <div class="admin-topbar">
-      <div><h1>Admin dashboard</h1><p class="muted" style="margin:0">Signed in as <strong id="admin-name"></strong></p></div>
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Signed in as <strong id="admin-name"></strong></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem">A</div>
+        <span style="font-size:.85rem;font-weight:600;color:#0f172a">Admin</span>
+      </div>
     </div>
 
     <section class="admin-section active" id="sec-dashboard">

@@ -7,6 +7,7 @@ const BookingService = (() => {
   const overlaps = (aIn, aOut, bIn, bOut) => aIn < bOut && bIn < aOut;
 
   function hasConflict(roomId, checkin, checkout, excludeId = null) {
+    if (typeof BookingService === 'undefined') return false;
     return Storage.getBookings().some((b) =>
       b.id !== excludeId && b.roomId === roomId &&
       ACTIVE.includes(b.status) && overlaps(b.checkin, b.checkout, checkin, checkout));
@@ -90,10 +91,10 @@ const BookingService = (() => {
     const room = HotelService.getRoom(Utils.getParam('room'));
     const hotel = room ? HotelService.getHotel(room.hotelId) : null;
     if (!room || !hotel) {
-      Utils.el('b-form').classList.add('hidden');
-      Utils.el('b-missing').classList.remove('hidden');
+      document.getElementById('b-missing').classList.remove('hidden');
       return;
     }
+    document.getElementById('b-layout').classList.remove('hidden');
 
     const ci = Utils.el('b-checkin');
     const co = Utils.el('b-checkout');

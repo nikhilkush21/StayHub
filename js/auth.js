@@ -66,8 +66,14 @@ const Auth = (() => {
   /** Blocks pages that need a specific role (demo check, not secure). */
   function requireRole(...roles) {
     if (hasRole(...roles)) return true;
-    const page = location.pathname.split('/').pop() || 'index.html';
-    location.href = 'login.html?redirect=' + encodeURIComponent(page) + '&reason=role';
+    // If not logged in at all, redirect to login without reason=role
+    if (!current()) {
+      const page = location.pathname.split('/').pop() || 'index.html';
+      location.href = 'login.html?redirect=' + encodeURIComponent(page);
+    } else {
+      // Logged in but wrong role — go to home
+      location.href = 'index.html';
+    }
     return false;
   }
 
@@ -83,7 +89,8 @@ const Auth = (() => {
   function initLogin() {
     const form = document.getElementById('login-form');
     if (!form) return;
-    if (Utils.getParam('reason') === 'role') {
+    // Only show role-error toast when user is NOT already logged in
+    if (Utils.getParam('reason') === 'role' && !current()) {
       Utils.toast('Please log in with an account that has access to that page.', 'error');
     }
     form.addEventListener('submit', (e) => {

@@ -33,7 +33,7 @@ const HotelService = (() => {
   function bookableRooms(hotelId, s) {
     return roomsFor(hotelId).filter((r) =>
       r.available && r.capacity >= s.guests &&
-      (!s.checkin || !BookingService.hasConflict(r.id, s.checkin, s.checkout))
+      (!s.checkin || typeof BookingService === 'undefined' || !BookingService.hasConflict(r.id, s.checkin, s.checkout))
     );
   }
 
@@ -41,7 +41,7 @@ const HotelService = (() => {
   function roomStatus(room, s) {
     if (!room.available) return { text: 'Unavailable', tone: 'danger' };
     if (room.capacity < s.guests) return { text: `Sleeps ${room.capacity}`, tone: 'warning' };
-    if (s.checkin && BookingService.hasConflict(room.id, s.checkin, s.checkout)) {
+    if (s.checkin && typeof BookingService !== 'undefined' && BookingService.hasConflict(room.id, s.checkin, s.checkout)) {
       return { text: 'Booked for these dates', tone: 'danger' };
     }
     return { text: 'Available', tone: 'success' };

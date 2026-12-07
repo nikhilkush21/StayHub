@@ -55,7 +55,11 @@ function initPayment() {
     Utils.toast(`Booking confirmed. Your ID is ${b.id}`);
   };
 
-  if (booking.status === 'Cancelled') { show('pay-form-wrap', false); show('pay-cancelled', true); return; }
+  if (booking.status === 'Cancelled') {
+    show('pay-form-wrap', false);
+    show('pay-cancelled', true);
+    return;
+  }
   if (booking.paymentStatus === 'Paid' || booking.paymentStatus === 'Pay at Hotel') { showConfirmation(booking); return; }
 
   Utils.el('pay-hotel').textContent = booking.hotelName;

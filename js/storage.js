@@ -113,7 +113,13 @@ const Storage = (() => {
     const seed = buildSeed();
     write(KEYS.hotels, seed.hotels);
     write(KEYS.rooms, seed.rooms);
-    write(KEYS.users, read(KEYS.users, []));
+    // Preserve any existing users but ensure demo accounts exist
+    const existingUsers = read(KEYS.users, []);
+    const merged = [...existingUsers];
+    DEMO_USERS.forEach((d) => {
+      if (!merged.some((u) => u.email === d.email)) merged.push(d);
+    });
+    write(KEYS.users, merged);
     write(KEYS.bookings, read(KEYS.bookings, []));
     write(KEYS.payments, read(KEYS.payments, []));
     write(KEYS.seeded, true);
